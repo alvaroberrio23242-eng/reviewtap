@@ -9,7 +9,14 @@ auth_bp = Blueprint("auth", __name__)
 
 @auth_bp.route("/health")
 def health_check():
-    return jsonify({"status": "healthy", "service": "reviewtap"})
+    from sqlalchemy import text
+    from app.extensions import db
+    try:
+        db.session.execute(text("SELECT 1"))
+        return jsonify({"status": "healthy", "service": "reviewtap"})
+    except Exception:
+        db.session.rollback()
+        return jsonify({"status": "unhealthy", "service": "reviewtap"}), 503
 
 
 @auth_bp.route("/register", methods=["GET", "POST"])
