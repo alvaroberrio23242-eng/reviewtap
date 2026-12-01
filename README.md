@@ -1,5 +1,7 @@
 # ReviewTap
 
+[![CI](https://github.com/alvaroberrio23242-eng/reviewtap/actions/workflows/ci.yml/badge.svg)](https://github.com/alvaroberrio23242-eng/reviewtap/actions/workflows/ci.yml)
+
 **Tu cliente toca. Tu negocio escucha.**
 
 ReviewTap conecta negocios con sus clientes mediante NFC y QR, facilitando el acceso a canales oficiales de feedback y proporcionando analytics sobre las interacciones.
